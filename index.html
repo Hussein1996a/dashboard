@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Wallet Premium UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #12161A;
+            --bg-card: #1E2329;
+            --bg-btn: #2B3139;
+            --brand-yellow: #F0B90B;
+            --text-white: #FFFFFF;
+            --text-grey: #848E9C;
+            --crypto-green: #0ECB81;
+            --crypto-red: #F6465D;
+            --border-color: #2B3139;
+            --overlay-bg: rgba(0, 0, 0, 0.6);
+            --modal-bg: #181E25;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #1a1f26;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 412px;
+            height: 844px;
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .screen-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 80px;
+            display: none;
+        }
+
+        .screen-content.active {
+            display: block;
+        }
+
+        /* --- الهيدر الرئيسي --- */
+        .home-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 4px;
+            background-color: var(--bg-main);
+        }
+
+        .header-left {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-grey);
+            font-size: 18px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background-color: var(--brand-yellow);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-tabs {
+            display: flex;
+            background-color: var(--bg-btn);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        .header-tab {
+            padding: 4px 14px;
+            font-size: 13px;
+            color: var(--text-grey);
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .header-tab.active {
+            color: var(--text-white);
+            background-color: #1e2329;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-grey);
+            font-size: 18px;
+        }
+
+        .search-bar {
+            background-color: var(--bg-card);
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-grey);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        /* --- قسم الرصيد الموحد للرئيسية والأصول --- */
+        .balance-section {
+            margin-top: 10px;
+        }
+
+        .balance-title {
+            color: var(--text-grey);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .balance-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #FFFFFF !important;
+            text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .balance-amount .currency-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-grey);
+            text-shadow: none;
+            margin-right: 4px;
+        }
+
+        .balance-usd {
+            color: var(--text-grey);
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .add-funds-btn {
+            background-color: var(--brand-yellow);
+            color: #000000;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .pnl-row {
+            font-size: 12px;
+            color: var(--text-grey);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pnl-green {
+            color: var(--crypto-green);
+        }
+
+        .withdraw-alert-box {
+            background-color: rgba(30, 35, 41, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .alert-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-white);
+        }
+
+        .alert-left i {
+            color: var(--text-grey);
+        }
+
+        .alert-link {
+            color: var(--crypto-green);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .action-buttons-row {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .action-btn {
+            flex: 1;
+            background-color: var(--bg-btn);
+            color: var(--text-white);
+            padding: 11px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- التبويبات العلوية --- */
+        .sub-tabs-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .sub-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sub-tab {
+            color: var(--text-grey);
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            padding-bottom: 4px;
+        }
+
+        .sub-tab.active {
+            color: var(--text-white);
+            font-weight: bold;
+            position: relative;
+        }
+
+        .assets-style .sub-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--brand-yellow);
+            border-radius: 2px;
+        }
+
+        .crypto-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0 5px;
+            font-size: 13px;
+            color: var(--text-grey);
+        }
+
+        /* --- قائمة العملات الرقمية التفصيلية --- */
+        .crypto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #1e2329;
+        }
+
+        .crypto-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .usdt-custom-img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .coin-sym {
+            font-weight: 700;
+            font-size: 17px;
+            color: #FFFFFF;
+        }
+
+        .coin-name {
+            color: var(--text-grey);
+            font-size: 12px;
+        }
+
+        .coin-action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .coin-mini-btn {
+            background-color: var(--bg-btn);
+            color: var(--text-white);
+            padding: 4px 16px;
+            font-size: 11px;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background-color: var(--bg-main);
+            border-top: 1px solid #1e252d;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-grey);
+            font-size: 11px;
+            cursor: pointer;
+            gap: 2px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: var(--text-white);
+        }
+        
+        .nav-item.active i {
+            color: var(--brand-yellow);
+        }
+
+        /* ================= صفحة التحويل ================= */
+        .transfer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .transfer-header i {
+            cursor: pointer;
+            color: var(--text-white);
+        }
+
+        .transfer-box {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            gap: 16px;
+        }
+
+        .transfer-direction-labels {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            color: var(--text-grey);
+            font-size: 14px;
+        }
+
+        .transfer-wallets-select {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            flex: 1;
+        }
+
+        .wallet-row-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        .transfer-switch-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-white);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .input-label-title {
+            color: var(--text-grey);
+            font-size: 13px;
+            margin: 20px 4px 8px;
+        }
+
+        .selection-field-bar {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .coin-display-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .amount-input-container {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .amount-input-container input {
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 15px;
+            outline: none;
+            width: 60%;
+        }
+
+        .amount-limit-text {
+            color: var(--brand-yellow);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .available-balance-line {
+            color: var(--text-grey);
+            font-size: 12px;
+            text-align: right;
+            margin-top: 8px;
+            padding-right: 4px;
+        }
+
+        .submit-transfer-btn {
+            background-color: #2B3139;
+            color: #848E9C;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            margin-top: auto;
+            cursor: not-allowed;
+            position: absolute;
+            bottom: 20px;
+            left: 16px;
+            width: calc(100% - 32px);
+        }
+
+        .submit-transfer-btn.active {
+            background-color: var(--brand-yellow);
+            color: #000000;
+            cursor: pointer;
+        }
+
+        /* ================= القائمة المنبثقة للمحافظ ================= */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--overlay-bg);
+            z-index: 1000;
+            display: none;
+            align-items: flex-end;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            background-color: var(--modal-bg);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            padding: 12px 16px 24px;
+            max-height: 85%;
+            overflow-y: auto;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            background-color: #383F47;
+            border-radius: 2px;
+            margin: 0 auto 16px;
+            cursor: pointer;
+        }
+
+        .sheet-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-white);
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .sheet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sheet-item {
+            background-color: rgba(30, 35, 41, 0.4);
+            border: 1px solid #23282E;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .sheet-item.selected {
+            border-color: var(--text-white);
+            background-color: rgba(30, 35, 41, 0.8);
+        }
+
+        .sheet-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-grey);
+            font-size: 18px;
+        }
+
+        .sheet-item-right {
+            text-align: right;
+        }
+
+        .sheet-item-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-white);
+        }
+
+        .sheet-item-subtitle {
+            font-size: 12px;
+            color: var(--text-grey);
+            margin-top: 2px;
+        }
+
+        /* ================= نافذة النجاح المنبثقة ================= */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--overlay-bg);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .success-overlay.open {
+            display: flex;
+        }
+
+        .success-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 320px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            animation: zoomIn 0.2s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon-box {
+            width: 56px;
+            height: 56px;
+            background-color: rgba(14, 203, 129, 0.15);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+            color: var(--crypto-green);
+            font-size: 28px;
+        }
+
+        .success-message-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-white);
+            margin-bottom: 20px;
+        }
+
+        .success-ok-btn {
+            background-color: var(--brand-yellow);
+            color: #000000;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <main id="home-screen" class="screen-content">
+            <header class="home-header">
+                <div class="header-left">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                    <i class="fa-solid fa-expand" style="margin-right: 5px;"></i>
+                </div>
+                <div class="header-tabs">
+                    <div class="header-tab">منصة التداول</div>
+                    <div class="header-tab active">المحفظة</div>
+                </div>
+                <div class="header-right">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <img src="https://img.icons8.com/color/48/trophy.png" width="22" height="22" style="border-radius: 50%;">
+                </div>
+            </header>
+
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>اعتماد قانون CLARITY</span>
+            </div>
+
+            <div class="balance-section">
+                <div class="balance-title">القيمة الإجمالية المقدّرة (USDT) <i class="fa-solid fa-chevron-up" style="font-size: 10px;"></i></div>
+                <div class="balance-row">
+                    <div class="balance-amount">
+                        <span class="class-global-summary-balance">13,554.00</span>
+                    </div>
+                    <button class="add-funds-btn">إضافة أموال</button>
+                </div>
+                <div class="balance-usd">≈$<span class="class-global-summary-balance">13,554.00</span></div>
+                <div class="pnl-row">
+                    <span>ربح وخسارة اليوم</span>
+                    <span class="pnl-green">+0.00 USDT (+0.00%) <i class="fa-solid fa-caret-down"></i></span>
+                </div>
+            </div>
+        </main>
+
+        <main id="assets-screen" class="screen-content active">
+            <div class="sub-tabs-row assets-style" style="margin-top: 4px;">
+                <div class="sub-tabs">
+                    <div class="sub-tab" onclick="selectTopTab('overview', this)">نظرة عامة</div>
+                    <div class="sub-tab active" onclick="selectTopTab('spot', this)">فورية</div>
+                    <div class="sub-tab" onclick="selectTopTab('funding', this)">التمويل</div>
+                    <div class="sub-tab" onclick="selectTopTab('bank', this)">Bank Transfer</div>
+                    <div class="sub-tab" onclick="selectTopTab('futures', this)">العقود الآجلة</div>
+                </div>
+                <div style="color: var(--text-grey); display: flex; gap: 14px; font-size: 16px;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+            </div>
+
+            <div class="balance-section" style="margin-top: 15px;">
+                <div class="balance-title">القيمة الإجمالية المقدّرة <i class="fa-regular fa-eye" style="margin-right: 4px; font-size: 12px;"></i></div>
+                
+                <div class="balance-amount" style="margin-top: 4px;">
+                    <span class="class-global-summary-balance">13,554.00</span> 
+                    <span class="currency-label">USDT <i class="fa-solid fa-caret-down" style="font-size: 12px; color: var(--text-white);"></i></span>
+                </div>
+                
+                <div class="balance-usd">≈$<span class="class-global-summary-balance">13,554.00</span></div>
+                <div class="pnl-row">
+                    <span class="text-green"><i class="fa-solid fa-chevron-left" style="font-size: 10px; margin-left: 4px;"></i> ربح وخسارة اليوم +0.00 USDT (+0.00%)</span>
+                </div>
+            </div>
+
+            <div class="action-buttons-row">
+                <button class="action-btn" style="background-color: var(--brand-yellow); color: black;">إضافة أموال</button>
+                <button class="action-btn">إرسال</button>
+                <button class="action-btn" id="dynamic-action-btn" onclick="openTransferScreen()">تحويل</button>
+            </div>
+
+            <div class="withdraw-alert-box">
+                <div class="alert-item">
+                    <div class="alert-left">
+                        <i class="fa-regular fa-bell"></i>
+                        <span>سحب المعاملات الأخيرة معلق</span>
+                    </div>
+                    <span class="alert-link">إكمال <i class="fa-solid fa-chevron-left" style="font-size: 9px;"></i></span>
+                </div>
+            </div>
+
+            <div class="crypto-section-header" style="margin-top: 20px;">
+                <span style="color: var(--text-white); font-weight: bold; font-size: 14px;">العملات الرقمية</span>
+                <span style="color: var(--text-white); font-size: 14px;">الحساب</span>
+            </div>
+
+            <div class="crypto-list">
+                <div class="crypto-item" style="flex-direction: column; align-items: flex-start;">
+                    <div style="display: flex; justify-content: space-between; width: 100%;">
+                        <div>
+                            <div class="coin-sym class-global-detailed-balance">13,554.0000000</div>
+                        </div>
+                        <div class="crypto-info">
+                            <div style="text-align: left; display: flex; align-items: center; gap: 6px;">
+                                <div>
+                                    <div class="coin-sym" style="font-size: 15px;">USDT</div>
+                                    <div class="coin-name">TetherUS</div>
+                                </div>
+                                <img src="https://assets.coingecko.com/coins/images/325/large/Tether.png" alt="USDT" class="usdt-custom-img">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="coin-action-row">
+                        <button class="coin-mini-btn">تداول</button>
+                        <button class="coin-mini-btn">Earn</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <main id="transfer-screen" class="screen-content">
+            <div class="transfer-header">
+                <i class="fa-solid fa-arrow-right" onclick="closeTransferScreen()"></i>
+                <span id="transfer-title-header">تحويل</span>
+                <i class="fa-regular fa-file-lines" style="font-size: 16px;"></i>
+            </div>
+
+            <div class="transfer-box">
+                <div class="transfer-direction-labels">
+                    <span>من</span>
+                    <span>إلى</span>
+                </div>
+                <div class="transfer-wallets-select">
+                    <div class="wallet-row-item" onclick="openWalletSelector('from')">
+                        <span id="selected-from-wallet">محفظة فورية</span>
+                        <i class="fa-solid fa-chevron-left" style="font-size: 12px; color: var(--text-grey);"></i>
+                    </div>
+                    <div class="wallet-row-item" style="border-top: 1px solid #2b3139; padding-top: 12px;" onclick="openWalletSelector('to')">
+                        <span id="selected-to-wallet">التمويل</span>
+                        <i class="fa-solid fa-chevron-left" style="font-size: 12px; color: var(--text-grey);"></i>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrows-up-down transfer-switch-icon" onclick="switchWalletsDirection()"></i>
+            </div>
+
+            <div class="input-label-title">العملة</div>
+            <div class="selection-field-bar">
+                <i class="fa-solid fa-chevron-left" style="font-size: 12px; color: var(--text-grey);"></i>
+                <div class="coin-display-left">
+                    <span style="color: var(--text-grey); margin-left: 4px;">TetherUS</span>
+                    <span style="font-weight: 500;">USDT</span>
+                    <img src="https://assets.coingecko.com/coins/images/325/large/Tether.png" alt="USDT" class="usdt-custom-img">
+                </div>
+            </div>
+
+            <div class="input-label-title">المبلغ</div>
+            <div class="amount-input-container">
+                <span class="amount-limit-text" onclick="setFullAmount()">حد أقصى</span>
+                <input type="text" id="amount-field" placeholder="USDT" dir="ltr" oninput="validateAmount(this)">
+            </div>
+            <div class="available-balance-line">متاح <span class="class-global-detailed-balance">13,554.0000000</span> USDT</div>
+
+            <button id="confirm-btn" class="submit-transfer-btn" onclick="triggerSuccessTransfer()">تأكيد التحويل</button>
+        </main>
+
+        <div id="wallet-modal-overlay" class="modal-overlay" onclick="closeWalletSelector()">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+                <div class="sheet-handle" onclick="closeWalletSelector()"></div>
+                <div class="sheet-title">حدّد محفظة</div>
+                
+                <div class="sheet-list">
+                    <div class="sheet-item selected" onclick="selectWallet('محفظة فورية')">
+                        <div class="sheet-item-left"><i class="fa-solid fa-wallet" style="font-size: 16px;"></i></div>
+                        <div class="sheet-item-right">
+                            <div class="sheet-item-title">محفظة فورية</div>
+                            <div class="sheet-item-subtitle" dir="ltr">USDT <span class="class-global-detailed-balance">13,554.0000000</span></div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-item" onclick="selectWallet('bank transfer vip -USD')">
+                        <div class="sheet-item-left"><i class="fa-solid fa-building-columns" style="font-size: 16px;"></i></div>
+                        <div class="sheet-item-right">
+                            <div class="sheet-item-title">bank transfer vip -USD</div>
+                            <div class="sheet-item-subtitle" dir="ltr">USDT <span class="class-global-detailed-balance">13,554.0000000</span></div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-item" onclick="selectWallet('التمويل')">
+                        <div class="sheet-item-left"><i class="fa-solid fa-arrows-spin" style="font-size: 16px;"></i></div>
+                        <div class="sheet-item-right">
+                            <div class="sheet-item-title">التمويل</div>
+                            <div class="sheet-item-subtitle" dir="ltr">USDT 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="success-modal-overlay" class="success-overlay">
+            <div class="success-card">
+                <div class="success-icon-box">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="success-message-text">تم المعاملة بنجاح</div>
+                <button class="success-ok-btn" onclick="closeSuccessAndGoBack()">موافق</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav" id="main-nav-bar">
+            <div class="nav-item" onclick="switchScreen('home', this)">
+                <i class="fa-solid fa-border-all"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>الأسواق</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-right-left"></i>
+                <span>تداول</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>العقود</span>
+            </div>
+            <div class="nav-item active" onclick="switchScreen('assets', this)">
+                <i class="fa-solid fa-wallet"></i>
+                <span>الأصول</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        let currentTargetSelection = 'to';
+        let baseBalance = 13554.00; 
+
+        function updateAllUIBalances() {
+            let detailedFormated = baseBalance.toLocaleString('en-US', { minimumFractionDigits: 7, maximumFractionDigits: 7 });
+            let summaryFormated = baseBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            document.querySelectorAll('.class-global-detailed-balance').forEach(el => {
+                el.innerText = detailedFormated;
+            });
+            document.querySelectorAll('.class-global-summary-balance').forEach(el => {
+                el.innerText = summaryFormated;
+            });
+        }
+
+        function selectTopTab(tabId, element) {
+            document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+
+            const actionBtn = document.getElementById('dynamic-action-btn');
+            if (tabId === 'bank') {
+                actionBtn.innerText = "Swap";
+            } else {
+                actionBtn.innerText = "تحويل";
+            }
+        }
+
+        function checkAndSyncDynamicButtonName() {
+            const fromWalletText = document.getElementById('selected-from-wallet').innerText.trim();
+            const headerTitle = document.getElementById('transfer-title-header');
+
+            if (fromWalletText === "bank transfer vip -USD") {
+                headerTitle.innerText = "Swap";
+            } else {
+                headerTitle.innerText = "تحويل";
+            }
+        }
+
+        function switchScreen(screenName, element) {
+            document.querySelectorAll('.screen-content').forEach(screen => screen.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('main-nav-bar').style.display = 'flex';
+
+            if (screenName === 'home') {
+                document.getElementById('home-screen').classList.add('active');
+                element.classList.add('active');
+            } else if (screenName === 'assets') {
+                document.getElementById('assets-screen').classList.add('active');
+                element.classList.add('active');
+            }
+        }
+
+        function openTransferScreen() {
+            const currentBtnText = document.getElementById('dynamic-action-btn').innerText.trim();
+            
+            if (currentBtnText === "Swap") {
+                document.getElementById('selected-from-wallet').innerText = "bank transfer vip -USD";
+                document.getElementById('selected-to-wallet').innerText = "محفظة فورية";
+            } else {
+                document.getElementById('selected-from-wallet').innerText = "محفظة فورية";
+                document.getElementById('selected-to-wallet').innerText = "التمويل";
+            }
+
+            document.querySelectorAll('.screen-content').forEach(screen => screen.classList.remove('active'));
+            document.getElementById('transfer-screen').classList.add('active');
+            document.getElementById('main-nav-bar').style.display = 'none';
+            checkAndSyncDynamicButtonName();
+        }
+
+        function closeTransferScreen() {
+            document.getElementById('transfer-screen').classList.remove('active');
+            document.getElementById('assets-screen').classList.add('active');
+            document.getElementById('main-nav-bar').style.display = 'flex';
+        }
+
+        function openWalletSelector(target) {
+            currentTargetSelection = target;
+            document.getElementById('wallet-modal-overlay').classList.add('open');
+        }
+
+        function closeWalletSelector() {
+            document.getElementById('wallet-modal-overlay').classList.remove('open');
+        }
+
+        function selectWallet(walletName) {
+            if(currentTargetSelection === 'from') {
+                document.getElementById('selected-from-wallet').innerText = walletName;
+            } else {
+                document.getElementById('selected-to-wallet').innerText = walletName;
+            }
+            closeWalletSelector();
+            checkAndSyncDynamicButtonName();
+        }
+
+        function switchWalletsDirection() {
+            const fromVal = document.getElementById('selected-from-wallet').innerText;
+            const toVal = document.getElementById('selected-to-wallet').innerText;
+            document.getElementById('selected-from-wallet').innerText = toVal;
+            document.getElementById('selected-to-wallet').innerText = fromVal;
+            checkAndSyncDynamicButtonName();
+        }
+
+        function setFullAmount() {
+            const inputField = document.getElementById('amount-field');
+            inputField.value = baseBalance.toFixed(2);
+            validateAmount(inputField);
+        }
+
+        function validateAmount(input) {
+            const confirmBtn = document.getElementById('confirm-btn');
+            let val = input.value.replace(/,/g, '');
+            if(val.trim() !== "" && !isNaN(val) && parseFloat(val) > 0) {
+                confirmBtn.classList.add('active');
+                confirmBtn.style.cursor = 'pointer';
+            } else {
+                confirmBtn.classList.remove('active');
+                confirmBtn.style.cursor = 'not-allowed';
+            }
+        }
+
+        function triggerSuccessTransfer() {
+            const confirmBtn = document.getElementById('confirm-btn');
+            if (confirmBtn.classList.contains('active')) {
+                const fromW = document.getElementById('selected-from-wallet').innerText.trim();
+                const toW = document.getElementById('selected-to-wallet').innerText.trim();
+                
+                // تعديل المنطق البرمجي للتحويل والارتجاع
+                if (fromW === "محفظة فورية" && toW === "bank transfer vip -USD") {
+                    // تحويل عادي من الفورية إلى الـ Bank Transfer
+                    baseBalance = 13687.20;
+                } else if (fromW === "bank transfer vip -USD" && toW === "محفظة فورية") {
+                    // الإرجاع من الـ Bank Transfer للفورية -> يتم خصم 1 دولار من المبلغ الإجمالي الأخير
+                    baseBalance = 13686.20; 
+                }
+                
+                document.getElementById('success-modal-overlay').classList.add('open');
+            }
+        }
+
+        function closeSuccessAndGoBack() {
+            document.getElementById('success-modal-overlay').classList.remove('open');
+            const inputField = document.getElementById('amount-field');
+            inputField.value = "";
+            validateAmount(inputField);
+            updateAllUIBalances();
+            closeTransferScreen();
+        }
+
+        window.onload = function() {
+            updateAllUIBalances();
+        };
+    </script>
+</body>
+</html>
